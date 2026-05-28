@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RUSH — Beyond Imagination. Enter The Singularity." />
+  <title>RUSH — Beyond Imagination</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SVLtY1Zsa3Ue7x8sYlF6VqCqCPiE1nW9I0s+XKcoISfXwko4FQzq+YI0gJ3PxuIxtU7whZCkXlUu1PvsCElxZA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-logo">WELCOME</span>
+      <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+  </div>
+
+  <!-- Cursor Glow -->
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Ambient Light -->
+  <div class="ambient ambient-1" aria-hidden="true"></div>
+  <div class="ambient ambient-2" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#" class="logo" data-site-name>RUSH</a>
+      <ul class="nav-links" id="nav-links"></ul>
+      <a href="#contact" class="nav-cta" id="nav-cta">Get Started</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-nebula"></div>
+      <div class="hero-fog"></div>
+      <canvas id="stars-canvas" class="stars-canvas"></canvas>
+    </div>
+    <div class="hero-stage">
+      <div class="hero-content">
+        <div class="hero-text">
+          <p class="hero-eyebrow" id="hero-eyebrow"></p>
+          <h1 class="hero-title" id="hero-title"></h1>
+          <p class="hero-subtitle" id="hero-subtitle"></p>
+          <div class="hero-buttons" id="hero-buttons"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label" id="about-label"></span>
+        <h2 class="section-title" id="about-title"></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-main reveal">
+          <p class="about-intro" id="about-intro"></p>
+          <div id="about-paragraphs"></div>
+        </div>
+        <div class="about-highlights" id="about-highlights"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section services" id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label" id="services-label"></span>
+        <h2 class="section-title" id="services-title"></h2>
+      </div>
+      <div class="services-grid" id="services-grid"></div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section gallery" id="gallery">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label" id="gallery-label"></span>
+        <h2 class="section-title" id="gallery-title"></h2>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section reviews" id="reviews">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label" id="reviews-label"></span>
+        <h2 class="section-title" id="reviews-title"></h2>
+      </div>
+      <div class="reviews-slider reveal">
+        <div class="reviews-track" id="reviews-track"></div>
+        <div class="reviews-controls">
+          <button class="review-btn prev" id="review-prev" aria-label="Previous review">‹</button>
+          <div class="reviews-dots" id="reviews-dots"></div>
+          <button class="review-btn next" id="review-next" aria-label="Next review">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label" id="faq-label"></span>
+        <h2 class="section-title" id="faq-title"></h2>
+      </div>
+      <div class="faq-list" id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label" id="contact-label"></span>
+        <h2 class="section-title" id="contact-title"></h2>
+        <p class="section-subtitle" id="contact-subtitle"></p>
+      </div>
+      <div class="contact-grid reveal">
+        <div class="contact-info" id="contact-info"></div>
+        <div class="contact-panel glass-card" id="contact-panel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="footer-glow-line"></div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo" data-site-name>RUSH</a>
+        <p id="footer-description"></p>
+      </div>
+      <div class="footer-links" id="footer-links"></div>
+      <div class="footer-social" id="footer-social"></div>
+    </div>
+    <div class="footer-bottom container">
+      <p id="footer-copyright"></p>
+    </div>
+  </footer>
+
+  <!-- Gallery lightbox (same tab popup) -->
+  <div id="gallery-lightbox" class="gallery-lightbox" hidden aria-hidden="true">
+    <div class="gallery-lightbox-backdrop" data-gallery-close></div>
+    <div class="gallery-lightbox-panel" role="dialog" aria-modal="true" aria-label="Gallery image preview">
+      <button type="button" class="gallery-lightbox-close" data-gallery-close aria-label="Close">&times;</button>
+      <img id="gallery-lightbox-img" class="gallery-lightbox-img" src="" alt="" />
+      <p id="gallery-lightbox-caption" class="gallery-lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
